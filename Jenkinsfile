@@ -42,10 +42,12 @@ pipeline
             }
         }
 
-        post {
-            success {
-                
-                echo 'Build, Test, and Publish stages completed successfully!'
+        stage('Post') {
+            post {
+                success {
+                    
+                    echo 'Build, Test, and Publish stages completed successfully!'
+                }
             }
         }
     }
