@@ -28,7 +28,7 @@ pipeline
         stage('Test') {
             steps {
                 script {
-                    bat 'dotnet test --no-restore --configuration Release StudentManagementWebApp.sln'
+                    bat 'dotnet test --no-restore --configuration Release StudentManagementWebApp.csproj'
                 }
             }
         }
