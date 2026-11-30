@@ -41,6 +41,15 @@ pipeline
                 }
             }
         }
+
+        stage('Run Published Application') {
+    steps {
+        bat '''
+            cd publish
+            start "StudentManagementWebApp.dll" dotnet StudentManagementWebApp.dll --urls http://localhost:5000
+        '''
+    }
+}
     }
         post {
         always {
