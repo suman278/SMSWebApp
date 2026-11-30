@@ -18,9 +18,9 @@ pipeline
             steps {
                 script {
                     // Restore dependencies
-                    bat 'dotnet restore StudentManagementWebApp.sln'
+                    bat 'dotnet restore StudentManagementWebApp.csproj'
                     // Build the solution
-                    bat 'dotnet build StudentManagementWebApp.sln'
+                    bat 'dotnet build StudentManagementWebApp.csproj'
                 }
             }
         }
