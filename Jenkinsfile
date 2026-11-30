@@ -42,13 +42,22 @@ pipeline
             }
         }
 
-        stage('Post') {
-            post {
-                success {
-                    
-                    echo 'Build, Test, and Publish stages completed successfully!'
-                }
-            }
+        post {
+        always {
+            echo 'Pipeline execution completed'
         }
+
+        success {
+            echo 'Build completed successfully!'
+        }
+
+        failure {
+            echo 'Build failed. Please check Jenkins console output.'
+        }
+
+        cleanup {
+            echo 'Performing cleanup'
+        }
+    }
     }
 }
